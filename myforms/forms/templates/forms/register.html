@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Canteen Complaint Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eaf2f8;
+        }
+
+        .container {
+            width: 450px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #24527a;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 18px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #24527a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Canteen Complaint Form</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Student Name</label>
+        <input type="text" name="name" required>
+
+        <label>Department</label>
+        <select name="department" required>
+            <option value="">Select Department</option>
+            <option>CSE</option>
+            <option>AIDS</option>
+            <option>IT</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>Mechanical</option>
+        </select>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Complaint Type</label>
+        <select name="complaint" required>
+            <option value="">Select Complaint</option>
+            <option>Food Quality</option>
+            <option>Food Price</option>
+            <option>Cleanliness</option>
+            <option>Staff Behaviour</option>
+            <option>Food Availability</option>
+            <option>Other</option>
+        </select>
+
+        <label>Complaint Description</label>
+        <textarea name="description" rows="4"
+                  placeholder="Enter your complaint..." required></textarea>
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
